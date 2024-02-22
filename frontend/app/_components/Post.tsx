@@ -3,7 +3,6 @@ import PDFComponent from "./PDFComponent";
 
 const Post = async (props) => {
   const post = await getPost(props.params.uri);
-  console.log(post[0].title);
   return (
     <section className="relative text-slate-100">
       <div>
