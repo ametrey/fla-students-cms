@@ -13,6 +13,10 @@ async function getPosts() {
               id
               url
             }
+            featuredImage {
+              id
+              url
+            }
           }
         }
       }

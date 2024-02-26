@@ -5,7 +5,7 @@ const Posts = async () => {
   const posts = await getPosts();
 
   return (
-    <section className="flex justify-center min-h-screen">
+    <section className="flex justify-center h-1/3 pt-10">
       <div className="w-2/3">
         <PostCardIterator data={posts} />
         {/* {data.hasNextPage === true ? (

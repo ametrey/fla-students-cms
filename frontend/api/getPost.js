@@ -13,6 +13,10 @@ async function getPosts(slug) {
               id
               url
             }
+            image {
+              id
+              url
+            }
           }
         }
       }
@@ -24,6 +28,7 @@ async function getPosts(slug) {
       "Content-Type": "application/json",
       // Si necesitas autenticación, añade aquí tu cabecera de autorización.
     },
+    cache: "no-store",
     body: JSON.stringify({ query: graphQLQuery, variables: { slug } }),
   });
 
