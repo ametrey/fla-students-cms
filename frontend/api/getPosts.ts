@@ -1,4 +1,6 @@
-async function getPosts() {
+import { GraphQLResponse, Post } from "@/types/types"; // Ajusta la ruta de importación según tu estructura de archivos
+
+async function getPosts(): Promise<Post[]> {
   const endpoint = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT || "";
 
   const graphQLQuery = `
@@ -13,7 +15,7 @@ async function getPosts() {
               id
               url
             }
-            featuredImage {
+            image {
               id
               url
             }
@@ -33,20 +35,17 @@ async function getPosts() {
   });
 
   if (!response.ok) {
-    // Si la solicitud no fue exitosa, maneja el error aquí.
     console.error("Failed to fetch API:", response.statusText);
     throw new Error("Network response was not ok.");
   }
 
-  // Extrae el cuerpo de la respuesta como JSON.
-  const json = await response.json();
+  const json: GraphQLResponse = await response.json();
 
   if (json.errors) {
     console.error("GraphQL Errors:", json.errors);
     throw new Error("GraphQL query resulted in errors.");
   }
 
-  // Devuelve los datos extraídos, por ejemplo, los posts.
   const posts = json.data.Posts.docs;
   return posts;
 }

@@ -1,4 +1,6 @@
-async function getPosts(slug) {
+import { Post } from "@/types/types";
+
+async function getPosts(slug: string): Promise<Post[]> {
   const endpoint = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT || "";
 
   const graphQLQuery = `

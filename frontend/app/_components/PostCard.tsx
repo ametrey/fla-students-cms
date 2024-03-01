@@ -2,6 +2,11 @@ import DOMPurify from "isomorphic-dompurify";
 import Image from "next/image";
 import Link from "next/link";
 import NoImage from "@/public/media/NOIMAGEBK.webp";
+import { Post } from "@/types/types";
+
+interface PostCardProps {
+  data: Post;
+}
 
 const sanitize = DOMPurify.sanitize;
 const trimExcerpt = (text: string, length: number) => {
@@ -11,16 +16,16 @@ const trimExcerpt = (text: string, length: number) => {
   return text;
 };
 
-const PostCard = ({ data }) => {
+const PostCard: React.FC<PostCardProps> = ({ data }) => {
   return (
     <Link className="flex h-full" href={`/posts/${data.slug}`}>
       <div
-        className={`flex flex-col w-full overflow-hidden items-center rounded-lg  text-slate-700 shadow-xl dark:bg-gray-800 dark:text-slate-300`}
+        className={`flex w-full flex-col items-center overflow-hidden rounded-lg  text-slate-700 shadow-xl `}
       >
         <div className="relative w-full pt-[50%] sm:pt-[40%] md:pt-[60%] lg:pt-[50%]">
-          {data.featuredImage ? (
+          {data.image ? (
             <Image
-              src={process.env.BACKEND_URL + data.featuredImage.url}
+              src={process.env.BACKEND_URL + data.image.url}
               fill
               style={{ objectFit: "cover" }}
               alt="Featured image"
@@ -38,9 +43,9 @@ const PostCard = ({ data }) => {
             />
           )}
         </div>
-        <div className="flex flex-grow flex-col p-4">
+        <div className="flex w-full flex-col p-4">
           <div className="md:min-h-[4rem]">
-            <h1 className="text-left text-base font-semibold tracking-wider dark:text-slate-200 md:text-xl lg:text-2xl">
+            <h1 className="text-left text-base font-semibold uppercase tracking-wider md:text-xl lg:text-2xl">
               {data.title}
             </h1>
           </div>

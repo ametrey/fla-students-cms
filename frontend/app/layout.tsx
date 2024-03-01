@@ -19,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <div className="flex flex-col h-screen">
+        <div className="flex h-screen flex-col">
           <Header />
           <main className="mb-auto">{children}</main>
           <Footer />

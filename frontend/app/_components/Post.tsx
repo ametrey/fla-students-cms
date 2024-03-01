@@ -11,7 +11,7 @@ const trimExcerpt = (text: string, length: number) => {
   return text;
 };
 
-const Post = async (props) => {
+const Post = async (props: { params: { uri: string } }) => {
   console.log("POST", props.params.uri);
   const post = await getPost(props.params.uri);
   console.log(post[0].image.url);
@@ -19,7 +19,7 @@ const Post = async (props) => {
     <section className="relative text-slate-800">
       <div className="image-half-viewport relative w-full">
         {/* Imagen */}
-        {post.image && (
+        {post[0].image && (
           <Image
             src={process.env.BACKEND_URL + post[0].image.url}
             fill
@@ -29,12 +29,14 @@ const Post = async (props) => {
           />
         )}
         {/* Superposición que oscurece la imagen */}
-        <div className="absolute bottom-0 left-0 right-0 top-0 z-10 bg-black bg-opacity-50"></div>
+        <div className="absolute bottom-0 left-0 right-0 top-0 z-10 bg-black bg-opacity-50 "></div>
 
         {/* Contenido sobre la imagen */}
         <div>
-          <div className="absolute bottom-0 left-0 right-0 top-0 z-20 flex flex-col items-center justify-center gap-12 p-6">
-            <h1 className="text-2xl font-bold  lg:text-6xl">{post[0].title}</h1>
+          <div className="absolute bottom-0 left-0 right-0 top-0 z-20 flex flex-col items-center justify-center gap-12 p-6 text-slate-200 ">
+            <h1 className="text-2xl font-bold  uppercase lg:text-6xl">
+              {post[0].title}
+            </h1>
             <h2
               dangerouslySetInnerHTML={{
                 __html: post[0].description,
@@ -43,7 +45,9 @@ const Post = async (props) => {
             ></h2>
           </div>
         </div>
-        {/* <PDFComponent url={process.env.BACKEND_URL + post[0].pdf.url} /> */}
+      </div>
+      <div className="relative z-30">
+        <PDFComponent url={process.env.BACKEND_URL + post[0].pdf.url} />
       </div>
     </section>
   );

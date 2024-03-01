@@ -50,15 +50,8 @@ const Post: CollectionConfig = {
       required: true, // Hace que el campo sea obligatorio
     },
     {
-      name: "featuredImage", // Campo para la imagen destacada
-      label: "Featured Image", // Etiqueta que aparecerá en el panel de administración
-      type: "upload", // Tipo de dato para la carga de archivos
-      relationTo: "media", // Se relaciona con la colección de medios para gestionar archivos
-      required: false, // Puedes hacerlo opcional o requerido según tus necesidades
-    },
-    {
-      name: "image", // Campo para una imagen adicional
-      label: "Image", // Etiqueta que aparecerá en el panel de administración
+      name: "image", // Campo para la imagen destacada
+      label: "image", // Etiqueta que aparecerá en el panel de administración
       type: "upload", // Tipo de dato para la carga de archivos
       relationTo: "media", // Se relaciona con la colección de medios para gestionar archivos
       required: false, // Puedes hacerlo opcional o requerido según tus necesidades
