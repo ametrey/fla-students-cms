@@ -1,11 +1,12 @@
 import { GraphQLResponse, Post } from "@/types/types"; // Ajusta la ruta de importación según tu estructura de archivos
 
-async function getPosts(): Promise<Post[]> {
+async function getPosts(token: string): Promise<Post[]> {
   const endpoint = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT || "";
+  console.log("endpoint: ", endpoint);
 
   const graphQLQuery = `
       query GetPosts {
-        Posts {
+        Posts (sort: "title") {
           docs {
             id
             title
@@ -29,6 +30,7 @@ async function getPosts(): Promise<Post[]> {
     headers: {
       "Content-Type": "application/json",
       // Si necesitas autenticación, añade aquí tu cabecera de autorización.
+      Authorization: `Bearer ${token}`,
     },
     cache: "no-store",
     body: JSON.stringify({ query: graphQLQuery }),

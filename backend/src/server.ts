@@ -1,21 +1,15 @@
-import express from 'express';
-import payload from 'payload';
-import cors from 'cors'; // Importa el paquete CORS
+import express from "express";
+import payload from "payload";
+import path from "path";
 
-require('dotenv').config();
+require("dotenv").config({
+  path: path.resolve(__dirname, "../.env"),
+});
 const app = express();
 
-// Configura CORS
-app.use(cors({
-  origin: 'http://localhost:3000', // Asegúrate de cambiar esto por el dominio correcto de tu front-end
-  credentials: true, // Si necesitas enviar cookies o headers de autenticación
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'], // Los métodos HTTP permitidos
-  allowedHeaders: ['Content-Type', 'Authorization'] // Los headers permitidos
-}));
-
 // Redirect root to Admin panel
-app.get('/', (_, res) => {
-  res.redirect('/admin');
+app.get("/", (_, res) => {
+  res.redirect("/admin");
 });
 
 const start = async () => {

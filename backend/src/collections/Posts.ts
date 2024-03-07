@@ -1,9 +1,14 @@
 import { CollectionConfig } from "payload/types";
 import slugify from "slugify";
+import { admins } from "./access/admins";
 
 const Post: CollectionConfig = {
   access: {
-    read: () => true, // Esto permitiría la lectura a cualquier usuario
+    // Utiliza la función `admins` para restringir la lectura solo a los administradores
+    read: admins,
+    create: admins,
+    update: admins,
+    delete: admins, // Esto permitiría la lectura a cualquier usuario
   },
 
   slug: "posts", // Identificador único para la colección
