@@ -1,0 +1,23 @@
+import getPosts from "@/api/getPosts";
+import PostCardIterator from "./PostCardIterator";
+
+const Posts = async () => {
+  const posts = await getPosts();
+
+  return (
+    <section className="flex h-1/3 justify-center pt-10">
+      <div className="w-2/3">
+        <PostCardIterator data={posts} />
+        {/* {data.hasNextPage === true ? (
+        <MorePosts initialCursor={data.endCursor} category={category} />
+        ) : (
+          <div className="flex justify-center py-8">
+          <p>No More Posts to Load</p>
+          </div>
+        )} */}
+      </div>
+    </section>
+  );
+};
+
+export default Posts;
