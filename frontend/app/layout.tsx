@@ -23,7 +23,7 @@ export default function RootLayout({
         <AuthProvider
           // To toggle between the REST and GraphQL APIs,
           // change the `api` prop to either `rest` or `gql`
-          api="gql" // change this to `gql` to use the GraphQL API
+          api="rest" // change this to `gql` to use the GraphQL API
         >
           <div className="flex h-screen flex-col">
             <Header />

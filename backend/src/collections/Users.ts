@@ -1,11 +1,4 @@
 import { CollectionConfig } from "payload/types";
-import adminsAndUser from "./access/adminsAndUser";
-import { admins } from "./access/admins";
-import { checkRole } from "./access/checkRole";
-import login from "payload/dist/auth/operations/login";
-import { loginAfterCreate } from "./hooks/loginAfterCreate";
-import { protectRoles } from "./hooks/protectRoles";
-import { anyone } from "./access/anyone";
 
 const Users: CollectionConfig = {
   slug: "users",
@@ -19,16 +12,6 @@ const Users: CollectionConfig = {
   },
   admin: {
     useAsTitle: "email",
-  },
-  access: {
-    read: adminsAndUser,
-    create: anyone,
-    update: adminsAndUser,
-    delete: admins,
-    admin: ({ req: { user } }) => checkRole(["admin"], user),
-  },
-  hooks: {
-    afterChange: [loginAfterCreate],
   },
   fields: [
     {
@@ -44,9 +27,6 @@ const Users: CollectionConfig = {
       type: "select",
       hasMany: true,
       saveToJWT: true,
-      hooks: {
-        beforeChange: [protectRoles],
-      },
       options: [
         {
           label: "Admin",

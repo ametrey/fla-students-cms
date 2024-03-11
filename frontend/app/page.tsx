@@ -40,7 +40,7 @@ export default function Home() {
         await login(data);
         console.log(responsetest);
         if (redirect?.current) router.push(redirect.current as string);
-        // else router.push("/posts");
+        else router.push("/posts");
       } catch (_) {
         setError(
           "There was an error with the credentials provided. Please try again.",

@@ -26,11 +26,11 @@ async function getPosts(slug: string, token: string): Promise<Post[]> {
 
   const response = await fetch(endpoint, {
     method: "POST",
-    // credentials: "include",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
       // Si necesitas autenticación, añade aquí tu cabecera de autorización.
-      // Authorization: `Bearer ${token}`,
+      Authorization: `Bearer ${token}`,
     },
     cache: "no-store",
     body: JSON.stringify({ query: graphQLQuery, variables: { slug } }),

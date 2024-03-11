@@ -1,14 +1,18 @@
 import { CollectionConfig } from "payload/types";
 import slugify from "slugify";
-import { admins } from "./access/admins";
 
 const Post: CollectionConfig = {
   access: {
-    // Utiliza la función `admins` para restringir la lectura solo a los administradores
-    read: admins,
-    create: admins,
-    update: admins,
-    delete: admins, // Esto permitiría la lectura a cualquier usuario
+    read: ({ req }) => {
+      // Verifica si el request incluye un usuario
+      console.log("REQ", req.user);
+      if (req.user) {
+        // Verifica si el usuario tiene el rol de "admin"
+        return req.user.roles.includes("admin");
+      }
+      // Si no hay usuario autenticado o no es admin, no permite la lectura
+      return false;
+    },
   },
 
   slug: "posts", // Identificador único para la colección
