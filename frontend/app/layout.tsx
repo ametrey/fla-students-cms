@@ -20,11 +20,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <AuthProvider
-          // To toggle between the REST and GraphQL APIs,
-          // change the `api` prop to either `rest` or `gql`
-          api="rest" // change this to `gql` to use the GraphQL API
-        >
+        <AuthProvider api="gql">
           <div className="flex h-screen flex-col">
             <Header />
             <main className="mb-auto">{children}</main>

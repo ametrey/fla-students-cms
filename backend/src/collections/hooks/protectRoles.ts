@@ -1,21 +1,17 @@
-import type { FieldHook } from "payload/types";
+import type { FieldHook } from 'payload/types'
 
-import type { User } from "../../payload-types";
+import type { User } from '../../payload-types'
 
 // ensure there is always a `user` role
 // do not let non-admins change roles
-export const protectRoles: FieldHook<User & { id: string }> = async ({
-  req,
-  data,
-}) => {
-  const isAdmin = data.roles.includes("admin"); // for the seed script
-  console.log("IS ADMIN", isAdmin);
+export const protectRoles: FieldHook<User & { id: string }> = async ({ req, data }) => {
+  const isAdmin = req.user?.roles.includes('admin') || data.roles.includes('admin')
 
   if (!isAdmin) {
-    return ["user"];
+    return ['user']
   }
 
-  const userRoles = new Set(data?.roles || []);
-  userRoles.add("user");
-  return [...userRoles];
-};
+  const userRoles = new Set(data?.roles || [])
+  userRoles.add('user')
+  return [...userRoles]
+}

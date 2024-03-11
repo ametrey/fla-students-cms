@@ -1,30 +1,30 @@
-import express from "express";
-import payload from "payload";
-import path from "path";
+import express from 'express'
+import path from 'path'
+import payload from 'payload'
 
-require("dotenv").config({
-  path: path.resolve(__dirname, "../.env"),
-});
-const app = express();
+import { seed } from './seed'
 
-// Redirect root to Admin panel
-app.get("/", (_, res) => {
-  res.redirect("/admin");
-});
+// eslint-disable-next-line
+require('dotenv').config({
+  path: path.resolve(__dirname, '../.env'),
+})
 
-const start = async () => {
-  // Initialize Payload
+const app = express()
+
+app.get('/', (_, res) => {
+  res.redirect('/admin')
+})
+
+const start = async (): Promise<void> => {
   await payload.init({
     secret: process.env.PAYLOAD_SECRET,
     express: app,
-    onInit: async () => {
-      payload.logger.info(`Payload Admin URL: ${payload.getAdminURL()}`);
+    onInit: () => {
+      payload.logger.info(`Payload Admin URL: ${payload.getAdminURL()}`)
     },
-  });
+  })
 
-  // Add your own express routes here
+  app.listen(3000)
+}
 
-  app.listen(3001);
-};
-
-start();
+start()

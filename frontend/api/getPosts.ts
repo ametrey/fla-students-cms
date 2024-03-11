@@ -1,8 +1,10 @@
 import { GraphQLResponse, Post } from "@/types/types"; // Ajusta la ruta de importación según tu estructura de archivos
+import { cookies } from "next/headers";
 
 async function getPosts(): Promise<Post[]> {
   const endpoint = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT || "";
-  console.log("endpoint: ", endpoint);
+  const cookieStore = cookies();
+  const token = cookieStore.get("payload-token")?.value;
 
   const graphQLQuery = `
       query GetPosts {
@@ -27,9 +29,10 @@ async function getPosts(): Promise<Post[]> {
 
   const response = await fetch(endpoint, {
     method: "POST",
+    credentials: "include",
     headers: {
       "Content-Type": "application/json",
-      // Authorization: `Bearer ${token}`,
+      Authorization: `JWT ${token}`,
     },
     cache: "no-store",
     body: JSON.stringify({ query: graphQLQuery }),

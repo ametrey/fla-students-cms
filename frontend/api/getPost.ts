@@ -1,7 +1,10 @@
 import { Post } from "@/types/types";
+import { cookies } from "next/headers";
 
-async function getPosts(slug: string, token: string): Promise<Post[]> {
+async function getPosts(slug: string): Promise<Post[]> {
   const endpoint = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT || "";
+  const cookieStore = cookies();
+  const token = cookieStore.get("payload-token")?.value;
 
   const graphQLQuery = `
       query GetPosts($slug: String!) {

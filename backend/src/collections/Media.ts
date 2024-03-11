@@ -1,6 +1,9 @@
 import { slateEditor } from '@payloadcms/richtext-slate'
 import path from 'path'
 import type { CollectionConfig } from 'payload/types'
+import adminsAndUser from './access/adminsAndUser'
+import { admins } from './access/admins'
+import { checkRole } from './access/checkRole'
 
 const Media: CollectionConfig = {
   slug: 'media',
@@ -8,7 +11,12 @@ const Media: CollectionConfig = {
     staticDir: path.resolve(__dirname, '../../../media'),
   },
   access: {
-    read: () => true,
+    // Copy the access control settings from Users
+    read: adminsAndUser,
+    create: admins,
+    update: admins,
+    delete: admins,
+    admin: ({ req: { user } }) => checkRole(['admin'], user),
   },
   fields: [
     {
@@ -28,7 +36,4 @@ const Media: CollectionConfig = {
   ],
 }
 
-
-export default Media;
-  
-  
+export default Media
