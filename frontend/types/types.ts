@@ -8,6 +8,14 @@ export type Image = {
   url: string;
 };
 
+export type Comment = {
+  id: string;
+  content: string;
+  author: string; // o `author: AuthorType` si tienes un tipo definido para el autor
+  createdAt: string; // Asumiendo que guardas la fecha de creación como una cadena
+  // Incluye cualquier otro campo relevante aquí
+};
+
 export type Post = {
   id: string;
   title: string;
@@ -15,6 +23,7 @@ export type Post = {
   description: string;
   pdf: PDF;
   image: Image;
+  comments: Comment[];
 };
 
 export type PostsData = {

@@ -17,11 +17,6 @@ const trimExcerpt = (text: string, length: number) => {
 };
 
 const PostCard: React.FC<PostCardProps> = ({ data }) => {
-  console.log(process.env.BACKEND_URL + data.image.url);
-  const imageUrl = data.image
-    ? `${process.env.BACKEND_URL}${data.image.url}`
-    : NoImage;
-  console.log(imageUrl);
   return (
     <Link className="flex h-full" href={`/posts/${data.slug}`}>
       <div
@@ -30,7 +25,7 @@ const PostCard: React.FC<PostCardProps> = ({ data }) => {
         <div className="relative w-full pt-[50%] sm:pt-[40%] md:pt-[60%] lg:pt-[50%]">
           {data.image ? (
             <Image
-              src={imageUrl}
+              src={process.env.BACKEND_URL + data.image.url}
               fill
               style={{ objectFit: "cover" }}
               alt="Featured image"

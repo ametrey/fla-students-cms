@@ -1,8 +1,8 @@
 import { CollectionConfig } from 'payload/types'
 import slugify from 'slugify'
-import { admins } from '../access/admins'
-import { checkRole } from '../access/checkRole'
-import adminsAndUser from '../access/adminsAndUser'
+import { admins } from './access/admins'
+import { checkRole } from './access/checkRole'
+import adminsAndUser from './access/adminsAndUser'
 
 const Post: CollectionConfig = {
   slug: 'posts', // Identificador único para la colección
@@ -10,7 +10,11 @@ const Post: CollectionConfig = {
     useAsTitle: 'title', // Define qué campo usar como título en el administrador
   },
   access: {
-    read: () => true,
+    read: adminsAndUser,
+    create: admins,
+    update: admins,
+    delete: admins,
+    admin: ({ req: { user } }) => checkRole(['admin'], user),
   },
   hooks: {
     beforeChange: [
@@ -57,6 +61,12 @@ const Post: CollectionConfig = {
       type: 'upload', // Tipo de dato para la carga de archivos
       relationTo: 'media', // Se relaciona con la colección de medios para gestionar archivos
       required: false, // Puedes hacerlo opcional o requerido según tus necesidades
+    },
+    {
+      name: 'comments',
+      type: 'relationship',
+      relationTo: 'comments',
+      hasMany: true, // Esto indica que un post puede tener muchos comentarios.
     },
   ],
 }

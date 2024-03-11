@@ -1,8 +1,6 @@
-import type { CollectionConfig } from 'payload/types'
-
-import { admins } from './access/admins'
+import { CollectionConfig } from 'payload/types'
 import adminsAndUser from './access/adminsAndUser'
-import { anyone } from './access/anyone'
+import { admins } from './access/admins'
 import { checkRole } from './access/checkRole'
 import { loginAfterCreate } from './hooks/loginAfterCreate'
 import { protectRoles } from './hooks/protectRoles'

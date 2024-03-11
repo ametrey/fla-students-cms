@@ -22,6 +22,12 @@ async function getPosts(slug: string): Promise<Post[]> {
               id
               url
             }
+            comments {
+              id
+              content
+              author
+              createdAt
+            }
           }
         }
       }
@@ -33,7 +39,7 @@ async function getPosts(slug: string): Promise<Post[]> {
     headers: {
       "Content-Type": "application/json",
       // Si necesitas autenticación, añade aquí tu cabecera de autorización.
-      Authorization: `Bearer ${token}`,
+      Authorization: `JWT ${token}`,
     },
     cache: "no-store",
     body: JSON.stringify({ query: graphQLQuery, variables: { slug } }),

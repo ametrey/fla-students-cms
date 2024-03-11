@@ -12,9 +12,9 @@ const trimExcerpt = (text: string, length: number) => {
 };
 
 const Post = async (props: { params: { uri: string } }) => {
-  console.log("POST", props.params.uri);
+  // console.log("POST", props.params.uri);
   const post = await getPost(props.params.uri);
-  console.log(post[0].image.url);
+
   return (
     <section className="relative text-slate-800">
       <div className="image-half-viewport relative w-full">
@@ -48,6 +48,17 @@ const Post = async (props: { params: { uri: string } }) => {
       </div>
       <div className="relative z-30">
         <PDFComponent url={process.env.BACKEND_URL + post[0].pdf.url} />
+      </div>
+      <div>
+        <ul className="grid list-disc gap-6 text-left md:grid-cols-2 md:gap-10 lg:gap-16 xl:grid-cols-3 xl:gap-20 ">
+          {post[0].comments.map((comments) => (
+            // <Suspense key={post.slug} fallback={<Loading />}>
+            <li key={comments.id} className="list-none">
+              {comments.content}
+            </li>
+            // </Suspense>
+          ))}
+        </ul>
       </div>
     </section>
   );
