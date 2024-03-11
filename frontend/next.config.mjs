@@ -5,9 +5,6 @@ const nextConfig = {
       {
         protocol: "http",
         hostname: "localhost",
-        port: "3000",
-        // Opcionalmente, puedes especificar un pathname para limitar aún más los patrones permitidos
-        pathname: "/media/**",
       },
     ],
   },
