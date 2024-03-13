@@ -22,12 +22,6 @@ async function getPosts(slug: string): Promise<Post[]> {
               id
               url
             }
-            comments {
-              id
-              content
-              author
-              createdAt
-            }
           }
         }
       }

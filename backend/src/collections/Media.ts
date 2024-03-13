@@ -28,7 +28,4 @@ const Media: CollectionConfig = {
   ],
 }
 
-
-export default Media;
-  
-  
+export default Media

@@ -38,7 +38,6 @@ export default function Home() {
       try {
         const responsetest = await login(data);
         await login(data);
-        console.log(responsetest);
         if (redirect?.current) router.push(redirect.current as string);
         else router.push("/posts");
       } catch (_) {

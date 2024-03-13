@@ -10,9 +10,10 @@ import { Users } from './collections/Users'
 import Post from './collections/Posts'
 import Media from './collections/Media'
 import Comments from './collections/Comments'
+import Replies from './collections/Replies'
 
 export default buildConfig({
-  collections: [Users, Post, Media, Comments],
+  collections: [Users, Post, Media, Comments, Replies],
   admin: {
     user: Users.slug,
     bundler: webpackBundler(),

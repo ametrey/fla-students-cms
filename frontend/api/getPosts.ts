@@ -3,7 +3,6 @@ import { cookies } from "next/headers";
 
 async function getPosts(): Promise<Post[]> {
   const endpoint = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT || "";
-  console.log("endpoint: ", endpoint);
   const cookieStore = cookies();
   const token = cookieStore.get("payload-token")?.value;
 

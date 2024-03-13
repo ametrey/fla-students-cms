@@ -62,12 +62,6 @@ const Post: CollectionConfig = {
       relationTo: 'media', // Se relaciona con la colección de medios para gestionar archivos
       required: false, // Puedes hacerlo opcional o requerido según tus necesidades
     },
-    {
-      name: 'comments',
-      type: 'relationship',
-      relationTo: 'comments',
-      hasMany: true, // Esto indica que un post puede tener muchos comentarios.
-    },
   ],
 }
 
