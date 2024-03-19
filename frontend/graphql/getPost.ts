@@ -1,7 +1,7 @@
 import { Post } from "@/types/types";
 import { cookies } from "next/headers";
 
-async function getPosts(slug: string): Promise<Post[]> {
+async function getPost(slug: string): Promise<Post[]> {
   const endpoint = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT || "";
   const cookieStore = cookies();
   const token = cookieStore.get("payload-token")?.value;
@@ -58,4 +58,4 @@ async function getPosts(slug: string): Promise<Post[]> {
   return posts;
 }
 
-export default getPosts;
+export default getPost;

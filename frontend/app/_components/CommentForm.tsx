@@ -1,24 +1,42 @@
 "use client";
 
-import React, { useState } from "react";
-import createComment from "@/api/postComment"; // Asegúrate de actualizar con la ruta correcta
+import React, { useState } from "react"; // Asegúrate de actualizar con la ruta correcta
 
-const postId = "65e7647a029b0fc52f9ec7d5";
+type CommentsFormProps = {
+  postId: string;
+  onAddComment: () => void; // Definimos la propiedad 'data' para pasar el array de comentarios
+};
 
-const CommentForm = ({}) => {
+const CommentForm = ({ postId, onAddComment }: CommentsFormProps) => {
   const [comment, setComment] = useState("");
-  const [author, setAuthor] = useState("");
+  const [author, setAuthor] = useState(""); // Asegúrate de que este sea el ID correcto
 
-  const handleSubmit = async (e: { preventDefault: () => void }) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     try {
-      const newComment = await createComment(postId, comment, author);
+      const response = await fetch("http://localhost:3001/api/comment", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          // Si necesitas pasar el token en la solicitud, deberías agregarlo aquí.
+          // Por ejemplo: Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ postId, content: comment, author }),
+      });
+
+      if (!response.ok) {
+        throw new Error(
+          `Error en la respuesta de la red: ${response.statusText}`,
+        );
+      }
+
+      const newComment = await response.json();
       console.log("Comentario creado con éxito:", newComment);
-      // Aquí puedes manejar lo que sucede después de un envío exitoso,
-      // como limpiar el formulario o actualizar el estado de la lista de comentarios.
+      // Limpia el formulario aquí si es necesario
+      setComment("");
+      setAuthor("");
     } catch (error) {
       console.error("Error al crear el comentario:", error);
-      // Manejar el error de envío aquí.
     }
   };
 

@@ -1,10 +1,12 @@
-import { cookies } from "next/headers";
 import { Comment } from "@/types/types";
 
-async function getComments(postId: string): Promise<Comment[]> {
+async function getComments(
+  postId: string | null,
+  token: string,
+): Promise<Comment[]> {
   const endpoint = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT || "";
-  const cookieStore = cookies();
-  const token = cookieStore.get("payload-token")?.value;
+  // const cookieStore = cookies();
+  // const token = cookieStore.get("payload-token")?.value;
 
   const graphQLQuery = `
       query GetComments($postId: JSON!) {

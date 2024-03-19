@@ -1,5 +1,3 @@
-import { cookies } from "next/headers";
-
 // Assuming `Comment` is correctly typed to match the expected response for the created comment.
 import { Comment } from "@/types/types";
 
@@ -7,10 +5,11 @@ async function createComment(
   postId: string,
   content: string,
   author: string,
+  token: string,
 ): Promise<Comment> {
   const endpoint = process.env.NEXT_PUBLIC_GRAPHQL_ENDPOINT || "";
-  const cookieStore = cookies();
-  const token = cookieStore.get("payload-token")?.value;
+  // const cookieStore = cookies();
+  // const token = cookieStore.get("payload-token")?.value;
 
   const graphQLQuery = `
     mutation AddComment($postId: String!, $content: String!, $author: String!) {
