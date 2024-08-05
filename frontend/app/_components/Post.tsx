@@ -45,7 +45,6 @@ const Post = async (props: { params: { uri: string } }) => {
 
       <div className="m-auto max-w-screen-lg">
         <div className="border-t-4 border-emerald-700 p-4 pl-6 text-base lg:text-2xl">
-          <h2 className="pb-5 font-bold">Preguntas y Comentarios</h2>
           <CommentsComponent postId={postId} />
         </div>
       </div>

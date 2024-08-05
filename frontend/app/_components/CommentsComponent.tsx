@@ -40,34 +40,32 @@ const CommentsComponent = ({ postId }: CommentsProps) => {
   }, [postId]);
 
   const addCommentToState = (newComment) => {
-    setComments((prevComments) => [...prevComments, newComment]);
+    setComments((prevComments) => [newComment, ...prevComments]);
   };
 
   return (
-    <section>
-      <ul className="flex flex-col divide-y-2 text-base">
-        {comments.map(
-          (
-            comment: Comment, // Usamos 'data' para mapear los comentarios
-          ) => (
-            <li key={comment.id} className="list-none pl-4 pt-4">
-              <div className=" pb-4">
-                <p className="font-bold">Pregunta/Comentario de:</p>
-                <p className="capitalize">{comment.author}</p>
-                <p className="">Fecha: {formattedDate(comment.createdAt)}</p>
-                <p className=""> {comment.content}</p>
-              </div>
-              <div className="pl-16">
-                <h1 className="font-bold">Respuesta/s:</h1>
-                {/* <RepliesComponent comment={comment} /> */}
-              </div>
-            </li>
-          ),
-        )}
+    <section className="my-8">
+      <h1 className="pb-5 text-2xl font-bold">Preguntas y Comentarios</h1>
+
+      <h2 className="mb-3 text-xl font-bold">Formulario de preguntas:</h2>
+      <CommentForm postId={postId} onAddComment={addCommentToState} />
+
+      <ul className="divide-y divide-gray-200 text-base">
+        {comments.map((comment: Comment) => (
+          <li key={comment.id} className="pt-4">
+            <div className="mb-4">
+              <p className="font-semibold">Pregunta/Comentario de:</p>
+              <p className="capitalize">{comment.author}</p>
+              <p>Fecha: {formattedDate(comment.createdAt)}</p>
+              <p>{comment.content}</p>
+            </div>
+            <div className="pl-8">
+              <h3 className="font-semibold">Respuesta/s:</h3>
+              {/* <RepliesComponent comment={comment} /> */}
+            </div>
+          </li>
+        ))}
       </ul>
-      <div>
-        <CommentForm postId={postId} onAddComment={addCommentToState} />
-      </div>
     </section>
   );
 };

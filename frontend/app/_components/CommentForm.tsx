@@ -4,7 +4,7 @@ import React, { useState } from "react"; // Asegúrate de actualizar con la ruta
 
 type CommentsFormProps = {
   postId: string;
-  onAddComment: () => void; // Definimos la propiedad 'data' para pasar el array de comentarios
+  onAddComment: (newComment: Comment) => void; // Asegúrate de que esta función acepte un parámetro de tipo Comment
 };
 
 const CommentForm = ({ postId, onAddComment }: CommentsFormProps) => {
@@ -35,31 +35,45 @@ const CommentForm = ({ postId, onAddComment }: CommentsFormProps) => {
       // Limpia el formulario aquí si es necesario
       setComment("");
       setAuthor("");
+      onAddComment(newComment); // Asegúrate de llamar a esta función
     } catch (error) {
       console.error("Error al crear el comentario:", error);
     }
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <label htmlFor="author">Author:</label>
-      <input
-        id="author"
-        type="text"
-        value={author}
-        onChange={(e) => setAuthor(e.target.value)}
-        required
-      />
-
-      <label htmlFor="comment">Comment:</label>
-      <textarea
-        id="comment"
-        value={comment}
-        onChange={(e) => setComment(e.target.value)}
-        required
-      />
-
-      <button type="submit">Submit Comment</button>
+    <form onSubmit={handleSubmit} className="mb-6">
+      <div className="mb-4">
+        <label htmlFor="author" className="mb-2 block text-sm font-bold">
+          Autor:
+        </label>
+        <input
+          id="author"
+          type="text"
+          value={author}
+          onChange={(e) => setAuthor(e.target.value)}
+          className="text-grey-darker w-full appearance-none rounded border px-3 py-2 shadow"
+          required
+        />
+      </div>
+      <div className="mb-6">
+        <label htmlFor="comment" className="mb-2 block text-sm font-bold">
+          Pregunta/comentario:
+        </label>
+        <textarea
+          id="comment"
+          value={comment}
+          onChange={(e) => setComment(e.target.value)}
+          className="text-grey-darker w-full appearance-none rounded border px-3 py-2 shadow"
+          required
+        />
+      </div>
+      <button
+        type="submit"
+        className="focus:shadow-outline rounded bg-emerald-700 px-4 py-2 font-bold text-white hover:bg-emerald-600 focus:outline-none"
+      >
+        Enviar
+      </button>
     </form>
   );
 };

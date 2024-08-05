@@ -10,7 +10,7 @@ async function getComments(
 
   const graphQLQuery = `
       query GetComments($postId: JSON!) {
-          Comments(where: { post: { equals: $postId } }, sort: "-createdAt") {
+          Comments(where: { post: { equals: $postId } }, sort: "-createdAt", limit: 500) {
             docs {
               id
               content
